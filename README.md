@@ -3,7 +3,13 @@
 Highlights a chat message and plays a sound when someone on your watchlist sends it.
 Only their own messages count: if someone else @mentions or replies to them, nothing happens.
 
-<img src="docs/profile-card.png" alt="Profile card next to Twitch chat" width="640">
+It also adds 7TV/BTTV/FFZ emotes, deleted-message recovery, ban and timeout lines, a profile card for every name,
+pinned-message history, watch time, nametag paints, stable volume and more, all in one add-on.
+
+<img src="docs/chat.png" alt="Twitch chat with watchlist highlights, a highlighted word, a first-time chatter and a timed-out message" width="340"> <img src="docs/profile-card.png" alt="Profile card for a watched chatter" width="350">
+
+*Left: two people on the watchlist (★), a highlighted word ("giveaway"), a first-time chatter (🌱) and a spam message
+kept after its sender was timed out. Right: the profile card you get by clicking a name.*
 
 ## Install
 
@@ -47,9 +53,15 @@ It updates itself when a new release comes out. Needs Firefox 140 or newer.
 - **Chat tools, moderation and auto-claim**: 7TV emotes, an emote menu, highlights, filters, deleted-message recovery and more.
   See [Chat tools](#chat-tools). They're in **Settings**, sorted into categories (Chat, Emotes, Highlights & filters, Moderation, Auto-claim…).
 
-<img src="docs/popup.png" alt="Toolbar popup" width="300">
+## Screenshots
+
+| People (watchlist) | Activity | Pins | Settings |
+|---|---|---|---|
+| <img src="docs/popup.png" alt="Watchlist in the toolbar popup" width="200"> | <img src="docs/activity.png" alt="Activity tab" width="200"> | <img src="docs/pins.png" alt="Pins tab" width="200"> | <img src="docs/settings.png" alt="Settings categories" width="200"> |
 
 ## Player and audio
+
+<img src="docs/audio-panel.png" alt="The 🎚 audio menu in Twitch's player" width="380">
 
 In **Settings → Player & audio**, and from the 🎚 button in the player controls:
 
@@ -63,21 +75,25 @@ In **Settings → Player & audio**, and from the 🎚 button in the player contr
 - **Audio compressor**, a reworked version of 7TV's: three presets (light, medium like 7TV, strong "night mode") with matching
   makeup gain, plus a limiter so nothing clips, and a live meter of how much it's compressing.
 - **Volume boost** up to 400% for quiet streams, and **mono**.
-- **Volume control**: scroll over the video to change the volume (Shift for fine steps, step size adjustable), middle-click to mute,
-  with an on-screen volume readout. Twitch's own slider stays in sync.
-- **Volume per channel**: each channel remembers its own volume.
+- **Volume control**: scroll over the video to change the volume (Shift for fine steps, step size adjustable), middle-click
+  the video to mute (middle-clicking a link or button there still opens it normally), with an on-screen volume readout. Twitch's own slider stays in sync.
+- **Volume per channel**: each channel remembers the volume you set for it. Only changes you make count, and a stream
+  is never brought back muted (Twitch's own automatic mutes aren't remembered).
 - **VOD unmute**: parts of a VOD that Twitch muted play with their original audio when Twitch still has it
   (usually within about a day of the stream). Anything that's already gone falls back to the muted audio, so playback
   never breaks. Turn it off under Settings → Player & audio → Unmute VODs.
 - **Refresh button** (⟳) in the player's control bar: reloads the stream when it freezes or keeps buffering, without
   reloading the page. VODs stay where they were. If Twitch's player can't be reached, it reloads the page instead.
 
-Audio processing only starts once you turn on the compressor, boost or mono, and only after you've clicked the page
-(browsers require that), so it can't leave a stream silent. Turning everything off again takes the processing out of the path.
+Audio processing only starts once you turn on stable volume, the compressor, boost or mono, and only after you've clicked
+the page (browsers require that). If Firefox pauses it (for example when you switch headphones), it starts again right
+away, so it can't leave a stream silent. Turning everything off again takes the processing out of the path.
 
 ## Chat tools
 
 Everything here can be turned on or off in **Settings** (search for it, or open its category).
+
+<img src="docs/emote-menu.png" alt="Emote menu" width="350">
 
 **Emotes**
 - **7TV, BTTV and FFZ emotes** in chat: each channel's emotes plus the global ones, including zero-width (overlay) emotes,

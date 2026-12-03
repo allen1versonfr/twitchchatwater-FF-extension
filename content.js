@@ -778,7 +778,7 @@
     }
 
     const keepScroll = box.querySelector(".tcw-c-hist") ? box.querySelector(".tcw-c-hist").scrollTop : 0;
-    box.replaceChildren(
+    box.replaceChildren(...[
       el("div", { class: "tcw-c-head" },
         el("span", { class: "tcw-c-badges" }, badgeClones(liveLine)),
         nameSpan,
@@ -795,7 +795,7 @@
       el("div", { class: "tcw-c-actions" }, actions),
       el("div", { class: "tcw-c-hist-head" }, "Recent messages"),
       hist
-    );
+    ].filter(Boolean)); // replaceChildren would show a null as the text "null"
     hist.scrollTop = keepScroll;
     enableDrag(box.querySelector(".tcw-c-head"));
   }
