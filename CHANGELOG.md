@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.10.1
+
+- **Fixed streams getting muted on their own.**
+  - Remembering each channel's volume also saved mutes Twitch made by itself (for example when Firefox blocks autoplay
+    with sound), so that channel opened muted on every later visit. Now only changes you make are remembered, and only
+    the volume level comes back, never "muted" (this also clears mutes saved by mistake before).
+  - Middle-clicking a link or button over the player (to open it in a new tab) no longer mutes the stream.
+  - With stable volume, the compressor, boost or mono on, the stream could go silent (while the player said unmuted) if
+    Firefox paused the add-on's audio, for example when you switched headphones. It now starts again right away.
+
 ## 3.10.0
 
 - **Fixed 7TV emotes that stopped working.** Emote lists are refreshed every 10 minutes; if 7TV (or Twitch's channel

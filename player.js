@@ -216,6 +216,20 @@
   let ctx = null;
   const graphs = new WeakMap(); // video -> { src, mono, level, comp, makeup, boost, limiter, hp, meter, sink }
   let gestured = false;
+  let lastInput = 0; // when you last clicked, pressed a key or scrolled on the page
+
+  // Once a stream's sound goes through our audio context, the stream is silent whenever that context isn't
+  // running (Firefox can suspend it, e.g. when the audio device changes), even though the player says unmuted.
+  // So it's started again right away instead of waiting for your next click.
+  function newContext() {
+    ctx = new AudioContext();
+    ctx.addEventListener("statechange", () => {
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    });
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+  });
 
   function wantProcessing() {
     const s = S();
@@ -229,7 +243,7 @@
   function graphFor(vid) {
     let g = graphs.get(vid);
     if (g) return g;
-    if (!ctx) ctx = new AudioContext();
+    if (!ctx) newContext();
     if (ctx.state !== "running") return null; // never route audio into a context that can't play
     let src;
     try {
@@ -321,7 +335,7 @@
     if (g) return wire(g);
     if (!wantProcessing() || !gestured) return;
     try {
-      if (!ctx) ctx = new AudioContext();
+      if (!ctx) newContext();
       if (ctx.state !== "running") await ctx.resume().catch(() => {});
       graphFor(vid);
     } catch (e) {
@@ -388,6 +402,7 @@
 
   function onGesture() {
     gestured = true;
+    lastInput = Date.now();
     if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
     applyAudio();
   }
@@ -423,6 +438,7 @@
 
   window.addEventListener("wheel", (e) => {
     if (!S().wheelVolume || e.ctrlKey || !overVideo(e)) return;
+    lastInput = Date.now();
     const vid = mainVideo();
     if (!vid) return;
     e.preventDefault();
@@ -435,7 +451,8 @@
   }, { capture: true, passive: false });
 
   window.addEventListener("mousedown", (e) => {
-    if (e.button !== 1 || !S().wheelVolume || !overVideo(e)) return;
+    // middle-clicking a link or button (to open it in a new tab) shouldn't mute the stream
+    if (e.button !== 1 || !S().wheelVolume || !overVideo(e) || e.target.closest("a, button, [role='button']")) return;
     e.preventDefault();
     const cur = getVolume();
     setVolume(cur.volume, !cur.muted);
@@ -458,11 +475,15 @@
     const v = d.channelVolumes && d.channelVolumes[ch];
     if (!v || typeof v.v !== "number") return;
     restoring = Date.now();
-    setVolume(v.v, !!v.m);
+    // only the volume level comes back, never "muted": a channel muted once (or by Twitch on its own) shouldn't
+    // stay muted on every later visit
+    setVolume(v.v, null);
   }
 
   function rememberVolume() {
     if (!S().rememberVolume || !volChannel || Date.now() - restoring < 3000) return;
+    // only remember changes you made; Twitch also changes volume/mute by itself (autoplay, ads, loading a channel)
+    if (Date.now() - lastInput > 2000) return;
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
       const { volume, muted } = getVolume();
