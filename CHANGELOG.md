@@ -1,12 +1,22 @@
 # Changelog
 
-## 3.10.1
+## 3.10.2
 
 - **Fixed 7TV channel emotes never loading on big channels.** 7TV's v3 API sends a channel's whole emote set with every
   image variant (2+ MB for a 1000-emote channel) and often took 15–40 seconds, or gave up with a 504. The extension stopped
   waiting after 10 seconds, so the lookup failed every time and the retry added in 3.10.0 couldn't help. Channel emotes
   now come from 7TV's v4 API, which returns only the fields the extension uses (about 140 KB) in a few seconds. v3 is
   kept as a fallback, and 7TV requests now wait up to 60 seconds.
+
+## 3.10.1
+
+- **Fixed streams getting muted on their own.**
+  - Remembering each channel's volume also saved mutes Twitch made by itself (for example when Firefox blocks autoplay
+    with sound), so that channel opened muted on every later visit. Now only changes you make are remembered, and only
+    the volume level comes back, never "muted" (this also clears mutes saved by mistake before).
+  - Middle-clicking a link or button over the player (to open it in a new tab) no longer mutes the stream.
+  - With stable volume, the compressor, boost or mono on, the stream could go silent (while the player said unmuted) if
+    Firefox paused the add-on's audio, for example when you switched headphones. It now starts again right away.
 
 ## 3.10.0
 
